@@ -1,85 +1,121 @@
-<p align="center">
-  <img src="public/icon.png" alt="DCQuestCompleter Logo" width="128" height="128">
-</p>
+# DCQuestCompleter
 
-<h1 align="center">DCQuestCompleter</h1>
+[English](#english) · [Русский](#русский)
 
-<p align="center">
-  Application which allows to complete Discord quests for games without installing the actual games. 
-</p>
+![screenshot](public/screenshot.png)
+
+A fork of [Wardiusz/DCQuestCompleter](https://github.com/Wardiusz/DCQuestCompleter) (MIT) with Linux support.
 
 ---
 
-<p align="center">
-  <a href="https://github.com/Wardiusz/DCQuestCompleter/releases">
-    <img src="https://img.shields.io/github/v/release/wardiusz/dcquestcompleter?style=flat-square" alt="Latest Release">
-  </a>
-  <a href="https://github.com/Wardiusz/DCQuestCompleter/blob/master/LICENSE">
-    <img src="https://img.shields.io/github/license/wardiusz/dcquestcompleter?style=flat-square" alt="License">
-  </a>
-</p>
+## English
 
-<p align="center">
-  <img src="public/screenshot.png" alt="DCQuestCompleter app screenshot">
-</p>
+The app starts a small dummy process named like a game's executable, so Discord can show the game as running without installing it.
 
-## ✨ Features
+> **Warning.** Faking game activity to complete quests may break Discord's Terms of Service. Since April 2026 Discord has been sending warnings for quest automation, and your account may be penalised. Use at your own risk.
 
-- Automatic game list fetching from Discord API
-- Setting timer for multiple dummy games
-- Automatic files deletion (on application close/dummy game close/pressing button)
-- Adding custom apps
-- No collecting/sending data
-- Running locally without the need for internet (needed only to fetch/update game list)
+> **Linux status: experimental.** The build and starting/stopping the dummy process were tested on Ubuntu 24.04. Detection by a real Discord client and quest progress have **not** been tested.
 
-## 📦 Installation
+### Tutorial: Windows
 
-### Windows
-Download the latest pre-built version from the [GitHub Releases](https://github.com/Wardiusz/DCQuestCompleter/releases) page.
+1. Install [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) and Qt 6 (with the MinGW or MSVC kit) from [qt.io](https://www.qt.io/download-qt-installer).
+2. Open the Qt command prompt for your kit, go to the project folder and run:
+   ```bat
+   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+   cmake --build build --config Release
+   ```
+3. Run `DCQuestCompleter.exe` from `build` (MSVC: `build\Release`). `runner.exe` must be in the same folder.
 
-## 🗑 Uninstallation
+To remove: delete the project folder and `%LOCALAPPDATA%\Temp\DCQuestCompleter`.
 
-### Windows
-Just delete whole folder which you previously downloaded and delete folder from `%LOCALAPPDATA%\Temp\DCQuestCompleter`.
+### Tutorial: Linux
 
+1. Install the tools:
+   ```bash
+   # Ubuntu / Debian
+   sudo apt install git cmake g++ qt6-base-dev
+   # Fedora
+   sudo dnf install git cmake gcc-c++ qt6-qtbase-devel
+   # Arch
+   sudo pacman -S git cmake gcc qt6-base
+   ```
+2. In the project folder:
+   ```bash
+   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+   cmake --build build
+   ./build/DCQuestCompleter
+   ```
 
-## ⚙️ How it works
-1. App fetch the list of detectable games from Discord's API.
-2. When you start a game, it creates a temporary small executable and/or path in AppData folder. (`%LOCALAPPDATA%\Temp\DCQuestCompleter`).
-3. Discord detects it as a game and displays it as activity on your profile
-4. When stopped by any means, the temporary files are automatically terminated
+To remove: delete the project folder, `/tmp/DCQuestCompleter` and the app data folder in `~/.local/share/DCQuestCompleter`.
 
-## 💻Usage
-1. Launch DCQuestCompleter with libraries and `runner.exe` inside the same folder.
-2. From `Game Browser` tab start any game you want by clicking `Start` button (for example Overwatch).
-3. Dummy game will start/appear and will be added to 'Running Games' tab.
-4. In `Running Games` tab click `Stop` to kill the dummy game.
+### Usage
 
-## 🧰 Tech Stack
+1. Start Discord, then the app.
+2. In **Games Browser**, find the game and press **Start**.
+3. In **Running Apps**, press **Stop** when done, or set a timer.
 
-- C++
-- Qt
-- CMake
+### If Discord does not see the game (Linux)
 
-## 🎯 Future plans
-- Add Linux support
-- Make GUI more visual appealing
-- Add new Discord application detection
+- Flatpak and Snap versions of Discord are sandboxed and may not see other processes. Try the `.deb` or `.tar.gz` build from discord.com.
+- Third-party clients (for example Vesktop with arRPC) may show the activity but not count quest progress.
+- Check that the process is running: `pgrep -af DCQuestCompleter`.
 
-## ⚠️ Disclaimer
+---
 
-This application is for entertainment purposes only. Use responsibly and in accordance with Discord's Terms of Service.
+## Русский
 
-## 🤝 Contributing
+Приложение запускает маленький процесс-пустышку с именем исполняемого файла игры, чтобы Discord мог показать игру запущенной без установки.
 
-Pull requests are welcome! Feel free to open issues or submit pull requests.
+> **Внимание.** Имитация игры ради квестов может нарушать Условия использования Discord. С апреля 2026 Discord рассылает предупреждения за автоматизацию квестов, аккаунт могут наказать. Используйте на свой риск.
 
-## 📄 License
+> **Linux: экспериментально.** Сборка и запуск/остановка пустышки проверены на Ubuntu 24.04. Определение игры настоящим клиентом Discord и прогресс квестов **не проверялись**.
 
-MIT License  
-See `LICENSE` file for details.
+### Туториал: Windows
 
-## 🤍 Acknowledgements
-Thanks to [Discord](https://discord.com/) for pushing me to install several games over funking 50GB+ in size each only to play them for like 15 minutes, then uninstall just to get the orbs.
+1. Установите [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) и Qt 6 (с набором MinGW или MSVC) с [qt.io](https://www.qt.io/download-qt-installer).
+2. Откройте командную строку Qt для своего набора, перейдите в папку проекта и выполните:
+   ```bat
+   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+   cmake --build build --config Release
+   ```
+3. Запустите `DCQuestCompleter.exe` из `build` (MSVC: `build\Release`). Рядом должен лежать `runner.exe`.
 
-Icon inspired by [Vesktop](https://vesktop.dev/).
+Удаление: удалите папку проекта и `%LOCALAPPDATA%\Temp\DCQuestCompleter`.
+
+### Туториал: Linux
+
+1. Установите инструменты:
+   ```bash
+   # Ubuntu / Debian
+   sudo apt install git cmake g++ qt6-base-dev
+   # Fedora
+   sudo dnf install git cmake gcc-c++ qt6-qtbase-devel
+   # Arch
+   sudo pacman -S git cmake gcc qt6-base
+   ```
+2. В папке проекта:
+   ```bash
+   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+   cmake --build build
+   ./build/DCQuestCompleter
+   ```
+
+Удаление: удалите папку проекта, `/tmp/DCQuestCompleter` и папку данных в `~/.local/share/DCQuestCompleter`.
+
+### Как пользоваться
+
+1. Запустите Discord, затем приложение.
+2. Во вкладке **Games Browser** найдите игру и нажмите **Start**.
+3. Во вкладке **Running Apps** нажмите **Stop** или поставьте таймер.
+
+### Если Discord не видит игру (Linux)
+
+- Flatpak и Snap версии Discord изолированы и могут не видеть чужие процессы. Попробуйте `.deb` или `.tar.gz` с discord.com.
+- Сторонние клиенты (например, Vesktop с arRPC) могут показывать активность, но не засчитывать прогресс квеста.
+- Проверьте, что процесс запущен: `pgrep -af DCQuestCompleter`.
+
+---
+
+## License
+
+MIT, see [LICENSE](LICENSE). Original author: [Wardiusz](https://github.com/Wardiusz).
