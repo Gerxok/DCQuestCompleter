@@ -75,3 +75,33 @@ endif()
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
     set_property(TARGET DCQuestCompleter PROPERTY WIN32_EXECUTABLE true)
 endif()
+
+# Packaging
+set(APP_VERSION "1.1.0" CACHE STRING "Package version")
+if(UNIX AND NOT APPLE)
+    include(GNUInstallDirs)
+    # app and runner must stay in the same folder
+    set(APP_DIR ${CMAKE_INSTALL_LIBDIR}/dcquestcompleter)
+    install(TARGETS DCQuestCompleter runner RUNTIME DESTINATION ${APP_DIR})
+    file(CREATE_LINK ../${APP_DIR}/DCQuestCompleter ${CMAKE_BINARY_DIR}/dcquestcompleter.link SYMBOLIC)
+    install(FILES ${CMAKE_BINARY_DIR}/dcquestcompleter.link
+            DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME dcquestcompleter)
+    install(FILES packaging/dcquestcompleter.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES public/icon.png RENAME dcquestcompleter.png
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/128x128/apps)
+    install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/dcquestcompleter)
+
+    set(CPACK_PACKAGE_NAME dcquestcompleter)
+    set(CPACK_PACKAGE_VERSION ${APP_VERSION})
+    set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Dummy game launcher for Discord quests")
+    set(CPACK_PACKAGE_CONTACT "https://github.com/Gerxok/DCQuestCompleter")
+    set(CPACK_PACKAGING_INSTALL_PREFIX /usr)
+    set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+    set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+    set(CPACK_RPM_FILE_NAME RPM-DEFAULT)
+    set(CPACK_RPM_PACKAGE_LICENSE MIT)
+    set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION
+            /usr/share/applications /usr/share/icons /usr/share/icons/hicolor
+            /usr/share/icons/hicolor/128x128 /usr/share/icons/hicolor/128x128/apps /usr/share/licenses)
+    include(CPack)
+endif()

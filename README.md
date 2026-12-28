@@ -16,6 +16,21 @@ The app starts a small dummy process named like a game's executable, so Discord 
 
 > **Linux status: experimental.** The build and starting/stopping the dummy process were tested on Ubuntu 24.04. Detection by a real Discord client and quest progress have **not** been tested.
 
+### Download
+
+Get a file from [Releases](https://github.com/Gerxok/DCQuestCompleter/releases). Installed packages start with `dcquestcompleter`.
+
+| System | File | Command |
+|---|---|---|
+| Ubuntu 24.04+, Debian 13+ | `.deb` | `sudo apt install ./dcquestcompleter_*.deb` |
+| Fedora | `.rpm` | `sudo dnf install ./dcquestcompleter-*.rpm` |
+| Arch, Manjaro | `.pkg.tar.zst` | `sudo pacman -U dcquestcompleter-*.pkg.tar.zst` |
+| Other | `.AppImage` | `chmod +x *.AppImage && ./DCQuestCompleter*.AppImage` |
+| Manual, needs Qt 6 | `.tar.gz` | `tar xf dcquestcompleter-*.tar.gz` → `usr/bin/dcquestcompleter` |
+| Windows 10/11 | `.zip` | unzip, run `DCQuestCompleter.exe` (needs the [VC++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)) |
+
+To get the source instead: `git clone -b linux-support https://github.com/Gerxok/DCQuestCompleter.git`, then build as below.
+
 ### Tutorial: Windows
 
 1. Install [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) and Qt 6 (with the MinGW or MSVC kit) from [qt.io](https://www.qt.io/download-qt-installer).
@@ -69,6 +84,21 @@ To remove: delete the project folder, `/tmp/DCQuestCompleter` and the app data f
 > **Внимание.** Имитация игры ради квестов может нарушать Условия использования Discord. С апреля 2026 Discord рассылает предупреждения за автоматизацию квестов, аккаунт могут наказать. Используйте на свой риск.
 
 > **Linux: экспериментально.** Сборка и запуск/остановка пустышки проверены на Ubuntu 24.04. Определение игры настоящим клиентом Discord и прогресс квестов **не проверялись**.
+
+### Скачать
+
+Возьмите файл в [Releases](https://github.com/Gerxok/DCQuestCompleter/releases). Установленный пакет запускается командой `dcquestcompleter`.
+
+| System | File | Command |
+|---|---|---|
+| Ubuntu 24.04+, Debian 13+ | `.deb` | `sudo apt install ./dcquestcompleter_*.deb` |
+| Fedora | `.rpm` | `sudo dnf install ./dcquestcompleter-*.rpm` |
+| Arch, Manjaro | `.pkg.tar.zst` | `sudo pacman -U dcquestcompleter-*.pkg.tar.zst` |
+| Other | `.AppImage` | `chmod +x *.AppImage && ./DCQuestCompleter*.AppImage` |
+| Manual, needs Qt 6 | `.tar.gz` | `tar xf dcquestcompleter-*.tar.gz` → `usr/bin/dcquestcompleter` |
+| Windows 10/11 | `.zip` | распаковать, запустить `DCQuestCompleter.exe` (нужен [VC++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)) |
+
+Если нужен исходный код: `git clone -b linux-support https://github.com/Gerxok/DCQuestCompleter.git`, затем сборка по инструкции ниже.
 
 ### Туториал: Windows
 
